@@ -24,6 +24,30 @@ const conferenceSessions = [
         time: '12 AM to 9 AM',
         description: 'Crash course to full stack programming',
     },
+    {
+        id: 'session4',
+        title: 'Embedded Systems',
+        speaker: 'Jerry Zhang',
+        category: 'Mechatronics',
+        time: '1 PM to 3 PM',
+        description: 'Learn about hardware items in tech and how they work with programming',
+    },
+    {
+        id: 'session5',
+        title: 'Tech Industry Consultation',
+        speaker: 'Likhitha Cheese',
+        category: 'Consultation',
+        time: '9 AM to 11 AM',
+        description: 'Landing your first job after University',
+    },
+    {
+        id: 'session6',
+        title: 'Automation in Cars',
+        speaker: 'Taro Micholdfield',
+        category: 'Programming',
+        time: '5 PM to 9 PM',
+        description: 'Learn about real impacts of programming and current implementations',
+    },
 ];
 
 module.exports = { conferenceSessions };

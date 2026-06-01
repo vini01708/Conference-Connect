@@ -12,6 +12,10 @@ function LoginPage() {
     const navigate = useNavigate()
 
     const { login } = useAuth()
+
+    const handleLinkedInLogin = () => {
+        window.location.href = 'http://localhost:3000/auth/linkedin'
+    }
     const handleLogin = async (e) => {
         e.preventDefault()
 
@@ -73,6 +77,11 @@ function LoginPage() {
                     Sign In
                 </Button>
             </Form>
+            
+            <p>Use LinkedIn to Sign in</p>
+            <Button variant="primary" className="w-100 mb-3" onClick={handleLinkedInLogin}>
+                    Sign In with LinkedIn
+            </Button>
         </Container>
     )
 }

@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap'
 import { useSocket } from '../context/SocketContext'
 import { useAuth } from '../context/AuthContext'
+import axios from 'axios'
 
 function LiveRoomPage() {
     const { sessionId } = useParams()
@@ -10,10 +11,20 @@ function LiveRoomPage() {
     const { user } = useAuth()
     const navigate = useNavigate()
 
+    const [sessionInfo, setSessionInfo] = useState(null)
     const [messages, setMessages] = useState([])
     const [participants, setParticipants] = useState([])
     const [messageInput, setMessageInput] = useState('')
     const messagesEndRef = useRef(null)
+
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/sessions', { withCredentials: true })
+            .then(res => {
+                const found = res.data.find(s => s.id === sessionId)
+                setSessionInfo(found)
+            })
+            .catch(err => console.log(err))
+    }, [sessionId])
 
     useEffect(() => {
         if (!socket) return
@@ -64,7 +75,7 @@ function LiveRoomPage() {
     return (
         <Container className="mt-4">
             <div className="d-flex justify-content-between align-items-center mb-3">
-                <h2>Live Session: {sessionId}</h2>
+                <h2>Live Session: {sessionInfo ? sessionInfo.title : sessionId}</h2>
                 <Button variant="outline-danger" onClick={() => navigate('/dashboard')}>
                     Leave Room
                 </Button>
